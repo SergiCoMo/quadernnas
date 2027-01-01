@@ -24,7 +24,7 @@ button{background:#d42f1f;color:#fff;font-weight:600;font-size:21px}button:disab
 {
 const $=i=>document.getElementById(i),get=k=>{try{return localStorage.getItem(k)}catch{return null}},set=(k,v)=>{try{localStorage.setItem(k,v)}catch{}};
 // L'enllaç personal porta l'identificador després del #: no s'envia a cap servidor i s'esborra de l'adreça.
-const h=location.hash.slice(1);if(/^[\w-]{40,120}$/.test(h)){set('q-id',h);history.replaceState(null,'',location.pathname)}
+const h=/^#([\w-]{40,120})(\.t)?$/.exec(location.hash);if(h){set('q-id',h[1]);history.replaceState(null,'',location.pathname+(h[2]?'#t':''))}
 const id=get('q-id'),MSG={clau:'La contrasenya no és correcta.',bloquejat:'Massa intents. Espera 15 minuts.',config:'Falta posar la contrasenya al programa.'};
 const demana=async clau=>{const r=await fetch('https://script.google.com/macros/s/'+id+'/exec',{method:'POST',credentials:'omit',referrerPolicy:'no-referrer',body:JSON.stringify({op:'pagina',clau,v:get('q-v')||''})});return r.json()};
 const desa=r=>{if(r.html){set('q-app',r.html);set('q-v',r.v)}};
